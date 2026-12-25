@@ -101,25 +101,29 @@ def show_annotation_help():
     if st.button("Close", use_container_width=True):
         st.rerun()
 
-def show_stance_information():
+def show_sidebar_helper():
 
-    st.markdown("# Definition of Stance and Parent Relation labels")
+    st.markdown("# Helper")
 
-    st.markdown("### AI Stance")
     st.markdown("""
-    - **Favor:** Supports or welcomes the use of AI in this context.
-    - **Against:** Criticizes or opposes the use of AI in this context.
-    - **Neutral:** Discusses AI without taking a clear position.
-    - **None:** Does not engage with AI (e.g., discusses only the product or is off-topic).
+        Read the entire conversation before making your judgment. 
+        Base your decision on the language, conversational patterns, 
+        and overall impression of the conversation. There are no right or wrong answers; please provide your honest judgment.
     """)
 
-    st.markdown("### Relation to Parent Comment")
+    st.markdown("### Generated: Human vs AI")
     st.markdown("""
-    - **Agree:** Supports or reinforces the parent's point.
-    - **Disagree:** Challenges or contradicts the parent's point.
-    - **Neutral:** Responds without clearly agreeing or disagreeing.
-    - **Unrelated:** Does not meaningfully engage with the parent's point.
-    - **Not applicable:** No parent comment is provided.
+    - **Human-written:** The conversation was written by a person, reflecting naturally occurring human expression, personal communication habits, and conversational choices.
+    - **AI-generated:** The conversation was produced by an AI model, with its language and conversational patterns generated computationally in response to instructions or prompts.
+    """)
+
+    st.markdown("### Confidence Meaning")
+    st.markdown("""
+    - **Not confident at all**: Your judgment is purely a guess, with almost no supporting evidence.
+    - **Slightly confident**: You have a weak impression, but considerable uncertainty remains.
+    - **Moderately confident**: You lean towards your judgment, but acknowledge that the alternative is plausible.
+    - **Very confident**: You have strong supporting evidence and little uncertainty about your judgment.
+    - **Extremely confident**: You are almost certain of your judgment, with virtually no doubt that it is correct.
     """)
 
     return None
@@ -343,6 +347,8 @@ def render_app(comments: list[dict]):
             st.session_state.progress = None
             st.session_state.current_index = 0
             st.rerun()
+
+        show_sidebar_helper()
 
     # Get the current index of the previous session
     index = st.session_state.current_index
